@@ -249,16 +249,13 @@ h2{font-size:var(--t-h2);line-height:1.32;max-width:26ch}
 
 /* areas */
 .areas__list{
-  list-style:none;display:flex;flex-wrap:wrap;gap:.15em 1.5em;
-  margin-top:var(--s-5);font-family:var(--f-display);font-weight:500;
-  font-size:clamp(1.1rem,2.1vw,1.55rem);line-height:1.85;letter-spacing:.01em;
-  max-width:56ch;
+  list-style:none;margin-top:var(--s-5);
+  font-family:var(--f-display);font-weight:500;
+  font-size:clamp(1.1rem,2.1vw,1.55rem);line-height:1.9;letter-spacing:.01em;
+  max-width:56ch;text-wrap:pretty;
 }
-.areas__list li{position:relative;padding-inline-end:1.5em}
-.areas__list li:last-child{padding-inline-end:0}
-.areas__list li:not(:last-child)::after{
-  content:"·";position:absolute;inset-inline-end:0;color:var(--madder);line-height:1;
-}
+.areas__list li{display:inline}
+.areas__list li:not(:last-child)::after{content:" · ";color:var(--madder);white-space:nowrap}
 .areas .sub{margin-top:var(--s-4)}
 
 /* voices */
