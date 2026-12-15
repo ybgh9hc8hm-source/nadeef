@@ -147,9 +147,18 @@ b,strong{font-weight:600}
 .trust b{display:block;font-family:var(--f-display);font-size:1.1rem;font-weight:600;line-height:1.4}
 .trust span{display:block;font-size:var(--t-xs);color:var(--ink-soft)}
 
+/* hero media: the object, with the receipt lying on it */
+.hero__media{display:flex;flex-direction:column;width:100%;max-width:430px;justify-self:end}
+.shot{margin:0;width:100%}
+.shot img{
+  width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;object-position:center 45%;
+  border-radius:var(--r-lg);display:block;
+  box-shadow:0 26px 48px -34px rgba(25,19,16,.6);
+}
+
 /* receipt slip — the one signature object */
 .slip{
-  position:relative;margin:0;width:100%;max-width:410px;justify-self:end;
+  position:relative;margin:-48px 0 0 auto;width:100%;max-width:380px;
   background:var(--paper);border:1px solid var(--line);border-bottom:0;
   border-radius:var(--r-lg) var(--r-lg) 0 0;
   padding:1.5rem 1.5rem 2.1rem;
@@ -208,6 +217,7 @@ h2{font-size:var(--t-h2);line-height:1.32;max-width:26ch}
 
 /* price panel */
 .prices__head{max-width:58ch}
+.prices__act{margin-top:var(--s-5)}
 .panel{
   position:relative;margin-top:var(--s-6);
   background:var(--wool-deep);border:1px solid var(--line);
@@ -241,6 +251,15 @@ h2{font-size:var(--t-h2);line-height:1.32;max-width:26ch}
 .facts li:first-child{padding-top:0;border-top:0}
 .facts b{display:block;font-size:var(--t-body)}
 .facts span{display:block;margin-top:.3rem;font-size:var(--t-sm);line-height:1.85;color:var(--ink-soft)}
+
+/* proof band: the object after the service */
+.proof{padding-block:var(--sec);border-top:1px solid var(--line)}
+.proof__fig{margin:0}
+.proof__fig img{
+  width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:center 42%;
+  border-radius:var(--r-lg);display:block;
+}
+.proof__fig figcaption{margin-top:var(--s-3);font-size:var(--t-xs);color:var(--ink-soft);max-width:62ch}
 
 /* areas — two governorates as a ruled set, not a floating line */
 .areas__in{
@@ -402,7 +421,8 @@ section[id],main{scroll-margin-top:104px}
 /* ------------------------------------------------------------- responsive */
 @media (max-width:980px){
   .hero__in{grid-template-columns:1fr;gap:var(--s-7)}
-  .slip{max-width:none;margin-inline:0;transform:none}
+  .hero__media{max-width:none;justify-self:stretch}
+  .slip{max-width:none;margin:-40px 0 0;transform:none}
   .steps{grid-template-columns:1fr;gap:var(--s-6)}
   .steps::before{display:none}
   .step p{max-width:56ch}
