@@ -268,6 +268,9 @@ h2{font-size:var(--t-h2);line-height:1.32;max-width:26ch}
   display:block;margin-top:var(--s-4);padding-top:var(--s-4);border-top:1px solid var(--line);
   font-size:var(--t-xs);line-height:1.9;color:var(--ink-soft);max-width:44ch;
 }
+@media (max-width:767px){
+  .proof__fine{max-width:none}
+}
 @media (min-width:768px){
   .proof__fig{grid-template-columns:1.02fr .98fr;gap:clamp(2rem,4vw,3.5rem);align-items:center}
   .proof__say{font-size:1.375rem;line-height:1.7;max-width:24ch}
