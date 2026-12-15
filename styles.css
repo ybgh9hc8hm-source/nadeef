@@ -254,12 +254,19 @@ h2{font-size:var(--t-h2);line-height:1.32;max-width:26ch}
 
 /* proof band: the object after the service */
 .proof{padding-block:var(--sec);border-top:1px solid var(--line)}
-.proof__fig{margin:0}
+.proof__fig{margin:0;display:grid;gap:var(--s-4)}
 .proof__fig img{
-  width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:center 42%;
+  width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:center 45%;
   border-radius:var(--r-lg);display:block;
 }
-.proof__fig figcaption{margin-top:var(--s-3);font-size:var(--t-xs);color:var(--ink-soft);max-width:62ch}
+.proof__fig figcaption{
+  margin:0;font-size:var(--t-sm);line-height:1.9;color:var(--ink-soft);max-width:30ch;
+  border-top:1px solid var(--line);padding-top:var(--s-4);
+}
+@media (min-width:768px){
+  .proof__fig{grid-template-columns:1.02fr .98fr;gap:clamp(2rem,4vw,3.5rem);align-items:center}
+  .proof__fig figcaption{max-width:32ch}
+}
 
 /* areas — two governorates as a ruled set, not a floating line */
 .areas__in{
