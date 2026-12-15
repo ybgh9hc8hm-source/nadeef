@@ -254,7 +254,7 @@ h2{font-size:var(--t-h2);line-height:1.32;max-width:26ch}
   font-size:clamp(1.1rem,2.1vw,1.55rem);line-height:1.9;letter-spacing:.01em;
   max-width:56ch;text-wrap:pretty;
 }
-.areas__list li{display:inline}
+.areas__list li{display:inline;white-space:nowrap}
 .areas__list li:not(:last-child)::after{content:" · ";color:var(--madder);white-space:nowrap}
 .areas .sub{margin-top:var(--s-4)}
 
