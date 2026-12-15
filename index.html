@@ -10,11 +10,11 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ar_EG">
 <meta name="theme-color" content="#F2EADA">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23A8342A'/%3E%3Cpath d='M16 6l8 10-8 10-8-10z' fill='%23F2EADA'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23A8342A'/%3E%3Cg transform='translate(6 6)' fill='none' stroke='%23FFF6EA' stroke-width='1.6'%3E%3Cpath d='M0 0h20v13.6l-3.33 2-3.33-2-3.34 2-3.33-2-3.34 2-3.33-2z'/%3E%3Cpath d='M5.5 6.5h9'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Reem+Kufi:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261215e">
+<link rel="stylesheet" href="styles.css?v=20261215f">
 </head>
 <body>
 <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
@@ -22,7 +22,7 @@
 <header class="top">
   <div class="wrap top__in">
     <a class="mark" href="#main" aria-label="نديف — أول الصفحة">
-      <span class="mark__wool" aria-hidden="true"></span>
+      <svg class="mark__ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false"><path d="M3.5 2.5h13v11.1l-2.17 1.3-2.17-1.3-2.16 1.3-2.17-1.3-2.16 1.3-2.17-1.3z"/><path d="M7 7.2h6"/></svg>
       <span class="mark__name">نديف</span>
     </a>
     <nav class="nav" aria-label="أقسام الصفحة">
@@ -40,7 +40,7 @@
   <section class="hero">
     <div class="wrap hero__in">
       <div class="hero__copy">
-        <p class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span> استلام من البيت — القاهرة والجيزة</p>
+        <p class="eyebrow">استلام من البيت — القاهرة والجيزة</p>
         <h1>سجادك يرجع نضيف، من غير ما تشيله من مكانه.</h1>
         <p class="lead">بنجيلك البيت نستلم السجادة أو المرتبة، نغسلها ونعقّمها، ونرجّعها في 48 ساعة. السعر بنقوله قبل الاستلام، والدفع بعد التسليم.</p>
         <div class="hero__act">
@@ -56,7 +56,7 @@
 
       <figure class="slip">
         <figcaption class="slip__brand">
-          <span class="slip__mark" aria-hidden="true"></span>
+          <svg class="slip__ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" focusable="false"><path d="M3.5 2.5h13v11.1l-2.17 1.3-2.17-1.3-2.16 1.3-2.17-1.3-2.16 1.3-2.17-1.3z"/><path d="M7 7.2h6"/></svg>
           <span class="slip__name">نديف</span>
           <span class="slip__kind">إيصال استلام</span>
         </figcaption>
@@ -64,8 +64,8 @@
         <dl class="slip__rows">
           <div><dt>القطعة</dt><dd>سجادة 3×4</dd></div>
           <div><dt>الخدمة</dt><dd>غسيل وتعقيم</dd></div>
-          <div><dt>ميعاد الاستلام</dt><dd>الخميس 5 م</dd></div>
-          <div><dt>ميعاد التسليم</dt><dd>السبت 5 م</dd></div>
+          <div><dt>ميعاد الاستلام</dt><dd>الخميس، 5 مساءً</dd></div>
+          <div><dt>ميعاد التسليم</dt><dd>السبت، 5 مساءً</dd></div>
           <div class="slip__total"><dt>الإجمالي</dt><dd>285 ج</dd></div>
         </dl>
         <p class="slip__foot">الدفع كاش أو محفظة، بعد التسليم</p>
@@ -155,14 +155,36 @@
   </section>
 
   <section class="areas" id="areas">
-    <div class="wrap">
-      <h2>بنستلم من القاهرة والجيزة</h2>
-      <ul class="areas__list">
-        <li>المعادي</li><li>مدينة نصر</li><li>مصر الجديدة</li><li>الدقي</li><li>المهندسين</li>
-        <li>شبرا</li><li>حلوان</li><li>التجمع الخامس</li><li>الشيخ زايد</li><li>6 أكتوبر</li>
-        <li>الهرم</li><li>فيصل</li>
-      </ul>
-      <p class="sub">منطقتك مش في اللستة؟ ابعتلنا اسمها على واتساب، وبنقولك رسوم التوصيل قبل الحجز مش بعده.</p>
+    <div class="wrap areas__in">
+      <div class="areas__copy">
+        <h2>بنستلم من القاهرة والجيزة</h2>
+        <p class="sub">الاستلام والتسليم مجاني جوه المناطق دي. لو منطقتك مش مكتوبة، بنقولك رسوم التوصيل قبل الحجز مش بعده.</p>
+        <a class="link areas__ask" href="https://wa.me/201000000000?text=%D8%A7%D8%B3%D9%85%20%D9%85%D9%86%D8%B7%D9%82%D8%AA%D9%8A">ابعت اسم منطقتك على واتساب</a>
+      </div>
+      <div class="areas__grid">
+        <div class="areas__col">
+          <h3>القاهرة <span>6 مناطق</span></h3>
+          <ul>
+            <li>المعادي</li>
+            <li>مدينة نصر</li>
+            <li>مصر الجديدة</li>
+            <li>شبرا</li>
+            <li>حلوان</li>
+            <li>التجمع الخامس</li>
+          </ul>
+        </div>
+        <div class="areas__col">
+          <h3>الجيزة <span>6 مناطق</span></h3>
+          <ul>
+            <li>الدقي</li>
+            <li>المهندسين</li>
+            <li>الهرم</li>
+            <li>فيصل</li>
+            <li>الشيخ زايد</li>
+            <li>6 أكتوبر</li>
+          </ul>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -172,7 +194,11 @@
       <div class="quotes">
         <blockquote class="quote quote--big">
           <p>«السجادة كان فيها بقعة شاي من سنة ونص، رجعت مفيش أثر. والاستلام كان في نفس الميعاد اللي قالوه.»</p>
-          <cite>عميل — المعادي</cite>
+          <footer class="quote__note">
+            <p class="note__row"><span>القطعة</span><b>سجادة 3×4</b></p>
+            <p class="note__row"><span>المشكلة</span><b>بقعة شاي قديمة</b></p>
+            <cite>عميل — المعادي</cite>
+          </footer>
         </blockquote>
         <blockquote class="quote">
           <p>«أهم حاجة عندي إن السعر مكنش فيه لف ودوران. قالوا 320 ودفعت 320.»</p>
@@ -247,9 +273,31 @@
   </div>
 </footer>
 
-<div class="dock">
+<div class="dock" id="dock" aria-hidden="true">
   <a class="btn" href="https://wa.me/201000000000?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%AD%D8%AC%D8%B2%20%D8%A7%D8%B3%D8%AA%D9%84%D8%A7%D9%85">احجز استلام على واتساب</a>
 </div>
+
+<script>
+(function(){
+  var dock = document.getElementById('dock');
+  var heroCta = document.querySelector('.hero__act .btn');
+  if (!dock || !heroCta) return;
+  function fit(){ document.documentElement.style.setProperty('--dock-h', dock.offsetHeight + 'px'); }
+  fit();
+  if (window.ResizeObserver) { new ResizeObserver(fit).observe(dock); }
+  function setDock(on){
+    dock.classList.toggle('dock--on', on);
+    dock.setAttribute('aria-hidden', on ? 'false' : 'true');
+  }
+  if (window.IntersectionObserver) {
+    new IntersectionObserver(function(entries){
+      setDock(!entries[0].isIntersecting);
+    }, {threshold: 0.85}).observe(heroCta);
+  } else {
+    setDock(true);
+  }
+})();
+</script>
 
 </body>
 </html>

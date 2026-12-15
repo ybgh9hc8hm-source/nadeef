@@ -2,7 +2,8 @@
 
 Bar: `C:\Users\Mohmed\.config\opencode\skills\build-site\references\brand-critique.md`.
 Protocol: capture 390 / 768 / 1440, measure, list FAILs with numbers, fix, re-capture.
-A round only passes with zero FAILs. Every number below was measured in the live page.
+A round only passes with zero FAILs. Every number below was measured in the page itself
+(rects, computed styles, contrast ratios), not estimated.
 
 ## Round 1 — first build (the one Hassan rejected the class of)
 
@@ -10,7 +11,7 @@ A round only passes with zero FAILs. Every number below was measured in the live
 |---|---|---|---|
 | 1 | Receipt slip far too narrow | 228px wide (needed 410) — `margin-inline-start:auto` on a grid item turns it into fit-content | `width:100%` + `justify-self:end` → **420px** |
 | 2 | One flat surface end to end | every section on `#F2EADA` | paper bands: header, how, areas, faq → 3 surfaces used with a reason |
-| 3 | Accent doing too many jobs | 6 accent roles on the first screen (logo, dot, CTA, slip total, link, hover) vs the rule of 3 | logo mark → ink; accent left on CTA, slip total, eyebrow dot |
+| 3 | Accent doing too many jobs | 6 accent roles on the first screen (logo, dot, CTA, slip total, link, hover) vs the rule of 3 | logo mark → ink; accent left on CTA, slip total, eyebrow |
 | 4 | Tap targets under 44px at 390 | header CTA **39px**, nav links **36px**, text link **26px** | `min-height:44px` on all three → measured 44/44/44 |
 | 5 | Orphan in the areas list | "فيصل ·" alone on line 2, trailing separator | list + CSS separators, then `white-space:nowrap` per area |
 | 6 | Dead space in the big quote | ~100px of empty card under 3 lines (`justify-content:space-between`) | quote grid: full-width quote on top, two below, `cite` flows under the text |
@@ -47,21 +48,69 @@ One FAIL left:
 |---|---|---|
 | 1 | "الشيخ زايد" split across two lines in the areas list | `white-space:nowrap` on each area |
 
-## Final — zero FAILs
+## Round 4 — zero FAILs (the state reported as "done")
+
+Verified at 390 / 768 / 1440: slip 420px, contrast 15.4 / 8.4 / 6.2, `scrollWidth` 390 = 390,
+areas list one line, quote grid, close band 2 columns, only two sub-44px targets (brand link
+23px, footer inline link 23px).
+
+## Round 5 — Hassan's review of round 4
+
+Seven FAILs, each one real. Measured before → after:
+
+| # | FAIL (his words) | measured before | fix | measured after |
+|---|---|---|---|---|
+| 1 | logo mark + eyebrow "diamond" are generic glyphs | mark = a CSS square with a rotated square inside (19px), eyebrow = a 6px rotated square, favicon the same shape. Not Unicode text, but it reads as a stock geometric glyph | mark redrawn as **SVG**: a receipt with a zigzag bottom edge and one inner rule, `stroke-width:1.5` (same weight as the slip's rules); used in the header, the slip's brand row, and the favicon. Eyebrow dot deleted — the badge now carries a **3px madder bar on its start edge** | `svg.mark__ico` + `svg.slip__ico` present; Unicode symbol characters in the page: **0** |
+| 2 | areas section half empty at 1440 | one heading + one wrapped line of 12 districts in a 1040px band; the whole left half blank | districts became a **ruled two-column set** (القاهرة 6 / الجيزة 6) with a 2px ink top rule, hairline rows, counts in tabular figures; the copy column is stretched so its link sits on the table's baseline | table **531×334**, copy column **453×334**, gap 56, section height 423 (no empty quadrant) |
+| 3 | big quote full width, ~600px void on the other side | quote capped at 34ch (510px) inside a 1040px card; the other ~290px empty | quote now fills its column (**734px**), and the attribution became a **receipt stub** in a 200px margin column: dotted rows القطعة / المشكلة + the name pinned to the card's bottom, separated by a hairline | quote 734px, stub 200px, gap 40, no void |
+| 4 | at 390 the fixed bar sits on the receipt | bar always on, `body` padding 88px only at the page end | bar is **hidden until the hero CTA leaves the screen** (IntersectionObserver on `.hero__act .btn`), and the footer carries the bar's real height | at rest: `visibility:hidden`, translated off-screen, rect top 855 > viewport 844, `aria-hidden="true"`; footer padding = dock height 73px; at the page end nothing is under the bar (`under: []`) |
+| 5 | "الخميس 5 م" is ambiguous | `الخميس 5 م` | written out | `الخميس، 5 مساءً` / `السبت، 5 مساءً` |
+| 6 | the bar also shows at 768 | media query was `max-width:760px`, i.e. the breakpoint was never chosen | **decided: the bar exists only ≤767px** | at 768 `display:none` (measured), no footer padding, no dock |
+| 7 | ~200px of nothing between the hero and the next heading | every section carried `padding-block: clamp(3rem,6vw,5.25rem)` on **both** sides, so two sections stacked 84+84 = 168px plus line box ≈ 200px | one half-padding token `--sec: clamp(1.75rem,3.4vw,2.75rem)`; the gap between sections is the sum of two halves | gaps at 1440: **89 / 89 / 90 / 89 / 89**; at 390: **57 / 57 / 58 / 57 / 57** |
+
+Three more the round caught on its own:
+
+| # | FAIL | measured | fix |
+|---|---|---|---|
+| 8 | letter-spacing on Arabic (the checklist forbids it) | 6 rules carried `.01–.05em` on Arabic text (h1/h2, eyebrow, slip kind/foot, panel head, group h3) | all removed; audit now reports **0** |
+| 9 | two tap targets under 44px | brand link **23.2px**, footer WhatsApp link **23px** | `min-height:44px` on both; audit now reports **0** at all three widths |
+| 10 | focus ring invisible on the CTA band and the footer | global ring was madder on madder / madder on ink | cream ring on both (`outline-color:#FFF6EA`); measured on 7 interactive elements |
+
+### Confirmations asked for
+
+**"Dopa" in the page: 0.** `document.documentElement.outerHTML` match count 0, and the same for
+`index.html` and `styles.css` on disk. The brand is Nadeef's own: ورقة جوخ + حبر + مادر واحد.
+
+**Interaction states, per element (measured, not claimed):**
+
+| element | hover | active | focus-visible |
+|---|---|---|---|
+| brand link | name + mark → madder | opacity .7 | 2px madder, offset 3px |
+| nav link | ink text + madder underline | madder text + `#86281F` underline | 2px madder, offset 3px |
+| primary CTA | `#A8342A → #86281F`, lift 1px, shadow 2px→4px, stitch 42%→70% | shadow back to 1px, no lift | 2px madder, offset 3px |
+| inline link (شوف الأسعار) | madder text + darker rule | madder-deep, rule 2px | 2px madder, offset 3px |
+| FAQ summary | madder text, marker border madder, 7% madder fill | madder-deep text | 2px madder, offset −2px (inside the row) |
+| CTA band button | cream → #fff | `#E8DBC4` fill | 2px **cream**, offset 4px |
+| footer link | cream text + cream rule | cream text + madder rule | 2px **cream**, offset 3px |
+
+## Round 5 verified — zero FAILs
 
 | Section of the checklist | Result |
 |---|---|
-| Type | 2 families (Reem Kufi display / IBM Plex Sans Arabic text), one scale, body 17px @ 1.7, lead 18px @ 1.9, h1 clamp(2.3–4.1rem) |
-| Colour | one accent `#A8342A`; 3 roles; ink 15.4:1, soft 8.4:1, cream on madder 6.2:1; no gradient, no glow |
-| Space | 4–96 scale, section padding clamp(3–5.25rem), one container 1120 / gutter clamp(18–40) |
-| Composition | one signature object (the receipt slip), no two sections share a skeleton, no 3-card row, teeth on 2 surfaces only |
-| Voice | Egyptian Arabic, no lorem, no emoji, concrete prices and times, placeholders marked in the footer |
-| Mobile | 390: `scrollWidth` = 390, body 17px, all targets ≥44px except the brand link and the inline footer link |
-| A11y | lang/dir, one h1, skip link, icon-only controls labelled, details/summary operable |
-| Craft | 1px hairlines, tabular figures for prices, dotted leaders, no doubled borders |
+| Type | 2 families, one scale, body 17px @ 1.7, lead 18px @ 1.9, h1 clamp(2.3–4.1rem); letter-spacing on Arabic: 0 |
+| Colour | one accent `#A8342A`, 3 roles; ink/wool **15.4:1**, soft/wool **8.4:1**, cream/madder **6.2:1**, madder on wool-deep **4.8:1**; no gradient, no glow |
+| Space | one `--sec` rhythm: section gaps 89/89/90/89/89 at 1440, 57/57/58/57/57 at 390 |
+| Composition | one signature object (the slip) with two echoes (stub in the quote, teeth on the CTA band); no 3-card row; the areas band is a ruled table, not a wrapped line |
+| Voice | Egyptian Arabic, no lorem, no emoji, concrete prices and times, placeholders declared in the footer |
+| Mobile | 390: `scrollWidth` 390 = viewport, all targets ≥44px (**0 under**), bar hidden while the hero CTA is on screen, nothing under the bar at the page end |
+| A11y | lang/dir, one h1, skip link, every interactive element has hover + active + a visible focus ring, `details/summary` operable, icons `aria-hidden` with text labels |
+| Craft | 1px hairlines, tabular figures for prices and counts, dotted leaders, no doubled borders, SVG marks at the same stroke weight as the rules |
 
 ## Known gaps (not claimed as done)
 
-- No OG image: the page carries `og:title` / `og:description` only. A real PNG preview needs an image asset.
-- Hover / active / focus states are defined in CSS and were not captured in a screenshot; the visual proof covers resting state at three widths.
+- No OG image: `og:title` / `og:description` only. A real preview image needs a rendered asset.
 - The reviews are placeholder testimonials and say so in the footer ("صفحة نموذجية").
+- The mobile bar needs 8 lines of inline JS (the page's only script). "Hidden while the hero CTA is
+  on screen" cannot be done reliably in CSS alone; flagged rather than faked with a sticky hack.
+- Screenshots are of the viewport at three widths; hover/active/focus are verified by computed
+  style and by one captured focus state, not by a picture of every state.
