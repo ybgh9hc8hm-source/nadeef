@@ -128,8 +128,24 @@ Applied to Nadeef, here is what each one caught.
 | 10 · Sources | typefaces were chosen without a stated reason | fixed: both now carry a reason and a fallback |
 | 10 · Imagery | **the page had no photograph at all** — drawn icons only, for a business about physical objects | fixed: two generated photographs, each with a stated job, one light direction, palette tied to the tokens |
 
-Still open after round 6: the measure bands in section 6 (step copy 38ch, 390 lead ~41ch). That is the
-next round's work; it is not claimed as passing.
+### Round 6, second pass — what the loop caught on its own first attempt
+
+The first round-6 capture was measured and read before it was called done. Four things failed and were fixed:
+
+| FAIL | Measured before | Fixed to | Measured after |
+|---|---|---|---|
+| the delivery photo was a 16:9 band, so at 390 the wrapped rug was an unreadable beige slice | 390: **354 × 199** from a 4:5 source (45% of the frame height) | aspect 4:5 at every width — the source is already 4:5, so nothing is cropped | 390: **354 × 443**, 1440: **502 × 627** |
+| the caption was one 2-line block floating beside a 565px photo: 185px of dead space above and below it | caption 74px tall in a 627px column | label + 22px statement + fine print, separated by rules, vertically centred | column block **216px** in a 627px column, no orphan line |
+| the statement's last line was a single word (`استلمته.`) | 3 lines, 1 word on the last | statement shortened, `text-wrap:balance` | 2 balanced lines at 390 and 1440 |
+| the fine print's last line was a single word (`بلاستيك.`) | 2 lines, 1 word on the last | full measure at ≤767px + `text-wrap:balance` | 2 balanced lines at 390 |
+
+Recorded so it is not re-investigated: the caption was **not** clipped. `scrollHeight == clientHeight` (44 / 44) at 390 in the first capture; the edge that looked like a cut was the section boundary 28px below the text.
+
+### Round 6, open items (not claimed as passing)
+
+1. **Section 6's measure band is wrong as written.** 52–72 characters per line is unreachable at 390px: a 354px column at 17px carries about 41 Arabic characters. Proposed amendment: **≥768px → 52–72ch, ≤420px → 36–46ch**.
+2. **The band also does not apply to card copy.** The three step cards measure 38ch at 1440; reaching 52ch would need 500px columns and would break the 3-up grid. Proposed amendment: the band governs running prose (lead, sub, quote, FAQ, captions), not grid cards.
+3. **The fixed dock covers whatever is at the bottom edge**, including a section heading at 390. It is gated to ≤767px and its height is paid as footer padding, but while scrolling it will sit over content. Accepted as the cost of a persistent action; noted, not hidden.
 
 ## Known gaps (not claimed as done)
 
