@@ -439,6 +439,14 @@ section[id],main{scroll-margin-top:104px}
   section[id],main{scroll-margin-top:150px}
 }
 
+@media (max-width:420px){
+  /* trust row: three equal cells instead of a 2+1 wrap on narrow screens */
+  .trust{display:grid;grid-template-columns:repeat(3,1fr)}
+  .trust li{padding-inline-end:.6rem;margin-inline-end:.6rem;min-width:0}
+  .trust b{font-size:1rem}
+  .trust span{font-size:.75rem;line-height:1.5}
+}
+
 @media (max-width:560px){
   .areas__col:first-child{padding-inline-end:var(--s-4)}
   .areas__col + .areas__col{padding-inline-start:var(--s-4)}
