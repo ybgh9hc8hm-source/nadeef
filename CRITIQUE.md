@@ -106,10 +106,35 @@ Three more the round caught on its own:
 | A11y | lang/dir, one h1, skip link, every interactive element has hover + active + a visible focus ring, `details/summary` operable, icons `aria-hidden` with text labels |
 | Craft | 1px hairlines, tabular figures for prices and counts, dotted leaders, no doubled borders, SVG marks at the same stroke weight as the rules |
 
+
+## Round 6 — the five new sections (6–10) applied to the page
+
+The checklist grew five sections (eye comfort, marketing, the idea, voice, sources/craft/imagery).
+Applied to Nadeef, here is what each one caught.
+
+| New section | Caught | State |
+|---|---|---|
+| 6 · Eye comfort | step copy is capped at **38ch** and the 390 lead lands at ~**41 characters per line** — both under the 52–72 band | **OPEN** — needs a measure pass, not fixed yet |
+| 6 · Eye comfort | section rhythm 89 / 89 / 89 at 1440 and 57 / 57 / 57 at 390, i.e. 2.1× the paragraph gap | passes |
+| 6 · Eye comfort | focal points in the 390 first viewport: headline, filled CTA, photograph = **3** | passes |
+| 6 · Eye comfort | body contrast 8.4:1 (ink-soft on wool) — inside 7–12, not maxed | passes |
+| 7 · Marketing | first viewport had **no proof and no image**; the fold was promise + mechanism + action only | fixed: the photo carries the object, and the 48h / no-deposit / 7-day row sits in the fold |
+| 7 · Marketing | the action appeared twice (hero, close) — nothing where the price decision happens | fixed: same CTA wording added directly under the price panel |
+| 7 · Marketing | "what if it goes wrong" was answered only in the promise band, after the price | passes (objection band before the price in reading order is a later refinement) |
+| 8 · The idea | the page had a signature object but **no sentence** stating the concept, and no swap test on record | fixed: the sentence and the swap test are now in BRIEF.md |
+| 8 · The idea | the slip appeared in one role only (the hero) | fixed: it returns as the attribution stub in the big quote — two roles, both carrying information |
+| 9 · Voice | no banned-phrase audit had ever been run | passes: no "متميز / احترافي / نسعى لتقديم أفضل الخدمات"; the FAQ admits what does not come out (البقع اللي غيّرت لون الخيط) and the testimonial admits a late pickup |
+| 10 · Sources | BRIEF.md had references as taste, **not as takeaways** | fixed: four references, each with what was taken from it |
+| 10 · Sources | typefaces were chosen without a stated reason | fixed: both now carry a reason and a fallback |
+| 10 · Imagery | **the page had no photograph at all** — drawn icons only, for a business about physical objects | fixed: two generated photographs, each with a stated job, one light direction, palette tied to the tokens |
+
+Still open after round 6: the measure bands in section 6 (step copy 38ch, 390 lead ~41ch). That is the
+next round's work; it is not claimed as passing.
+
 ## Known gaps (not claimed as done)
 
-- No OG image: `og:title` / `og:description` only. A real preview image needs a rendered asset.
-- The reviews are placeholder testimonials and say so in the footer ("صفحة نموذجية").
+- No OG image: `og:title` / `og:description` only. The hero photograph could be cropped to one in a later pass.
+- The reviews are placeholder testimonials and say so in the footer ("صفحة نموذجية"). The two photographs are generated and declared as illustrative in BRIEF.md and by that same footer line.
 - The mobile bar needs 8 lines of inline JS (the page's only script). "Hidden while the hero CTA is
   on screen" cannot be done reliably in CSS alone; flagged rather than faked with a sticky hack.
 - Screenshots are of the viewport at three widths; hover/active/focus are verified by computed
