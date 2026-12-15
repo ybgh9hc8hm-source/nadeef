@@ -75,7 +75,7 @@ b,strong{font-weight:600}
 /* ---------------------------------------------------------------- header */
 .top{
   position:sticky;top:0;z-index:40;
-  background:rgba(242,234,218,.94);
+  background:rgba(252,247,236,.94);
   backdrop-filter:blur(10px);
   border-bottom:1px solid var(--line);
 }
@@ -83,15 +83,15 @@ b,strong{font-weight:600}
 
 .mark{display:inline-flex;align-items:center;gap:.6rem;text-decoration:none;flex:none}
 .mark__wool{
-  width:20px;height:20px;border:2px solid var(--madder);position:relative;flex:none;
+  width:20px;height:20px;border:2px solid var(--ink);position:relative;flex:none;
 }
 .mark__wool::after{
-  content:"";position:absolute;inset:4px;background:var(--madder);transform:rotate(45deg);
+  content:"";position:absolute;inset:4px;background:var(--ink);transform:rotate(45deg);
 }
 .mark__name{font-family:var(--f-display);font-size:1.45rem;font-weight:700;line-height:1}
 
 .nav{display:flex;gap:var(--s-5);margin-inline-start:auto;font-size:var(--t-sm)}
-.nav a{text-decoration:none;color:var(--ink-soft);padding-block:.4rem;border-bottom:1px solid transparent}
+.nav a{text-decoration:none;color:var(--ink-soft);padding-block:.8rem;border-bottom:1px solid transparent}
 .nav a:hover{color:var(--ink);border-bottom-color:var(--madder)}
 
 /* ------------------------------------------------------------------ btn */
@@ -111,7 +111,7 @@ b,strong{font-weight:600}
 .btn:hover{background:var(--madder-deep);transform:translateY(-1px);box-shadow:0 4px 0 rgba(25,19,16,.18)}
 .btn:hover::after{border-color:rgba(255,246,234,.7)}
 .btn:active{transform:translateY(0);box-shadow:0 1px 0 rgba(25,19,16,.18)}
-.btn--sm{padding:.7rem 1.1rem;font-size:var(--t-sm);margin-inline-start:var(--s-4);flex:none}
+.btn--sm{padding:.7rem 1.1rem;min-height:44px;font-size:var(--t-sm);margin-inline-start:var(--s-4);flex:none}
 .btn--sm::after{inset:4px}
 
 .link{
@@ -130,7 +130,7 @@ b,strong{font-weight:600}
 .eyebrow{
   display:inline-flex;align-items:center;gap:.5rem;
   font-size:var(--t-xs);letter-spacing:.04em;color:var(--ink-soft);
-  padding:.35rem .8rem .35rem .6rem;border:1px solid var(--line);border-radius:100px;
+  padding:.4rem .75rem .4rem .6rem;border:1px solid var(--line-strong);border-radius:2px;
   background:var(--paper);
 }
 .eyebrow__dot{width:6px;height:6px;background:var(--madder);transform:rotate(45deg);flex:none}
@@ -153,7 +153,7 @@ b,strong{font-weight:600}
 
 /* receipt slip — the one signature object */
 .slip{
-  position:relative;margin:0;max-width:410px;margin-inline-start:auto;
+  position:relative;margin:0;width:100%;max-width:410px;justify-self:end;
   background:var(--paper);border:1px solid var(--line);border-bottom:0;
   border-radius:var(--r-lg) var(--r-lg) 0 0;
   padding:1.5rem 1.5rem 2.1rem;
@@ -166,12 +166,15 @@ b,strong{font-weight:600}
     linear-gradient(45deg,transparent 50%,var(--paper) 50%) 0 0/11px 11px repeat-x,
     linear-gradient(-45deg,transparent 50%,var(--paper) 50%) 5.5px 0/11px 11px repeat-x;
 }
-.slip__k{
-  display:flex;justify-content:space-between;align-items:baseline;gap:1rem;
-  font-size:.75rem;letter-spacing:.06em;color:var(--ink-soft);
+.slip__brand{
+  display:flex;align-items:center;gap:.45rem;
   padding-bottom:.8rem;border-bottom:1px dashed var(--line-strong);
 }
-.slip__no{font-size:.75rem;color:var(--ink-soft);font-variant-numeric:tabular-nums}
+.slip__mark{width:13px;height:13px;border:2px solid var(--ink);position:relative;flex:none}
+.slip__mark::after{content:"";position:absolute;inset:2px;background:var(--ink);transform:rotate(45deg)}
+.slip__name{font-family:var(--f-display);font-weight:700;font-size:1.05rem;line-height:1}
+.slip__kind{margin-inline-start:auto;font-size:.7rem;letter-spacing:.04em;color:var(--ink-soft)}
+.slip__no{margin-top:.6rem;font-size:.75rem;color:var(--ink-soft);font-variant-numeric:tabular-nums}
 .slip__rows{margin-top:.4rem}
 .slip__rows div{
   display:flex;justify-content:space-between;gap:1rem;
@@ -201,10 +204,10 @@ h2{font-size:var(--t-h2);line-height:1.32;max-width:26ch}
 .step{position:relative}
 .step__ico{
   position:relative;z-index:1;display:grid;place-items:center;
-  width:52px;height:52px;background:var(--wool);
+  width:56px;height:56px;background:var(--paper);
   border:1px solid var(--ink);border-radius:var(--r);color:var(--madder);
 }
-.step__ico svg{width:26px;height:26px}
+.step__ico svg{width:30px;height:30px}
 .step h3{margin-top:var(--s-4);font-size:var(--t-h3);line-height:1.5}
 .step p{margin-top:var(--s-2);font-size:var(--t-sm);line-height:1.85;color:var(--ink-soft);max-width:38ch}
 
@@ -212,14 +215,12 @@ h2{font-size:var(--t-h2);line-height:1.32;max-width:26ch}
 .prices__head{max-width:58ch}
 .panel{
   position:relative;margin-top:var(--s-6);
-  background:var(--wool-deep);border:1px solid var(--line);border-bottom:0;
-  border-radius:var(--r-lg) var(--r-lg) 0 0;
+  background:var(--wool-deep);border:1px solid var(--line);
+  border-radius:var(--r-lg);
 }
-.panel::after{
-  content:"";position:absolute;inset-inline:0;bottom:-11px;height:11px;
-  background:
-    linear-gradient(45deg,transparent 50%,var(--wool-deep) 50%) 0 0/11px 11px repeat-x,
-    linear-gradient(-45deg,transparent 50%,var(--wool-deep) 50%) 5.5px 0/11px 11px repeat-x;
+.panel__head{
+  padding:var(--s-4) var(--s-5);font-size:.72rem;letter-spacing:.05em;color:var(--ink-soft);
+  border-bottom:1px dashed rgba(25,19,16,.3);
 }
 .panel__body{display:grid;grid-template-columns:repeat(3,1fr)}
 .group{padding:var(--s-5) var(--s-5) var(--s-4)}
@@ -250,6 +251,7 @@ h2{font-size:var(--t-h2);line-height:1.32;max-width:26ch}
 .areas__list{
   margin-top:var(--s-5);font-family:var(--f-display);font-weight:500;
   font-size:clamp(1.1rem,2.1vw,1.55rem);line-height:2.05;letter-spacing:.01em;
+  max-width:56ch;text-wrap:balance;
 }
 .areas .sub{margin-top:var(--s-4)}
 
@@ -257,24 +259,35 @@ h2{font-size:var(--t-h2);line-height:1.32;max-width:26ch}
 .quotes{display:grid;grid-template-columns:1.4fr 1fr;gap:var(--s-4);margin-top:var(--s-6)}
 .quote{
   margin:0;background:var(--paper);border:1px solid var(--line);border-radius:var(--r);
-  padding:var(--s-5);display:flex;flex-direction:column;justify-content:space-between;
+  padding:var(--s-5);display:flex;flex-direction:column;
 }
 .quote p{font-size:var(--t-sm);line-height:1.9}
 .quote cite{margin-top:var(--s-4);font-style:normal;font-size:var(--t-xs);color:var(--ink-soft)}
-.quote--big{grid-row:span 2;padding:var(--s-6);background:var(--paper);border-color:var(--line-strong)}
-.quote--big p{font-family:var(--f-display);font-size:1.3rem;line-height:1.75;font-weight:500}
+.quote--big{
+  grid-row:span 2;padding:var(--s-6);background:var(--paper);
+  border-color:var(--line-strong);border-top:3px solid var(--madder);
+}
+.quote--big p{font-family:var(--f-display);font-size:1.45rem;line-height:1.8;font-weight:500}
+.quote cite{margin-top:auto;padding-top:var(--s-4)}
 
 /* faq */
 .faq__list{margin-top:var(--s-6);border-top:1px solid var(--line)}
 .faq details{border-bottom:1px solid var(--line)}
 .faq summary{
-  display:flex;align-items:baseline;justify-content:space-between;gap:var(--s-4);
-  padding-block:1.1rem;cursor:pointer;font-weight:600;font-size:var(--t-body);
-  list-style:none;
+  display:flex;align-items:baseline;justify-content:flex-start;gap:var(--s-4);
+  padding-block:1.15rem;cursor:pointer;font-weight:600;font-size:var(--t-body);
+  list-style:none;min-height:52px;
 }
 .faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"+";font-family:var(--f-display);color:var(--madder);font-size:1.3rem;line-height:1}
-.faq details[open] summary::after{content:"–"}
+.faq summary::before{
+  content:"";flex:none;width:15px;height:15px;align-self:center;
+  border:1px solid var(--ink);background:
+    linear-gradient(var(--madder),var(--madder)) center/9px 1px no-repeat,
+    linear-gradient(var(--madder),var(--madder)) center/1px 9px no-repeat;
+}
+.faq details[open] summary::before{
+  background:linear-gradient(var(--madder),var(--madder)) center/9px 1px no-repeat;
+}
 .faq details p{padding-bottom:1.15rem;max-width:62ch;color:var(--ink-soft);line-height:1.9;font-size:var(--t-sm)}
 
 /* close */
@@ -336,6 +349,7 @@ h2{font-size:var(--t-h2);line-height:1.32;max-width:26ch}
   .trust{margin-top:var(--s-6)}
   .trust li{padding-inline-end:var(--s-4);margin-inline-end:var(--s-4)}
   .hero__act{gap:var(--s-4)}
+  .hero h1{max-width:22ch}
 }
 
 @media (max-width:760px){
@@ -353,3 +367,9 @@ h2{font-size:var(--t-h2);line-height:1.32;max-width:26ch}
   *{transition:none !important;animation:none !important;scroll-behavior:auto !important}
   .btn:hover{transform:none}
 }
+
+/* surface rhythm: paper bands between wool bands, used on purpose */
+.how,.areas,.faq{background:var(--paper)}
+.how,.areas,.faq{border-top-color:var(--line)}
+section[id],main{scroll-margin-top:104px}
+.link{display:inline-flex;align-items:center;min-height:44px}
